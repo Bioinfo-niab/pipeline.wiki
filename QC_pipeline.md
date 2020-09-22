@@ -104,43 +104,34 @@
 
 
 ## Assembly ###
-END_COMMENT
-
 	LEFT=$(find Trim1/ -name "*trim_1*"|tr "\n" ","|sed 's/,$//')
         RIGHT=$(find Trim1/ -name "*trim_2*"|tr "\n" ","|sed 's/,$//')
 	echo -e $LEFT"\n"$RIGHT
 
  	/bioinfo/trinityrnaseq-Trinity-v2.5.0/Trinity --seqType fq --left $LEFT --right $RIGHT --CPU 24 --max_memory 256G  --full_cleanup
+       /bioinfo/trinityrnaseq-Trinity-v2.5.0/Trinity --seqType fq --left $LEFT --right $RIGHT --CPU 24 --max_memory 256G --min_kmer_cov 2              --full_cleanup 
 	
-
  ## Assembly QC
 	mv trinity_out_dir.Trinity.fasta Trinity.fasta
 	mv trinity_out_dir.Trinity.fasta.gene_trans_map Trinity.fasta.gene_trans_map
 
 ## Statiscs
 	/bioinfo/trinityrnaseq-Trinity-v2.5.0/util/TrinityStats.pl Trinity.fasta >Trinity.stats
+       /bioinfo/trinityrnaseq-Trinity-v2.5.0/util/TrinityStats.pl Assembly/Assem_run1/Trinity.fasta >Assembly/Assem_run1/Trinity.stats
 
+	mv trinity_out_dir.Trinity.fasta Assembly/Assem_run1/Trinity.fasta
+	mv trinity_out_dir.Trinity.fasta.gene_trans_map Assembly/Assem_run1/Trinity.fasta.gene_trans_map
 
-#/bioinfo/trinityrnaseq-Trinity-v2.5.0/Trinity --seqType fq --left $LEFT --right $RIGHT --CPU 24 --max_memory 256G --min_kmer_cov 2 --full_cleanup 
-#	mv trinity_out_dir.Trinity.fasta Assembly/Assem_run1/Trinity.fasta
-#	mv trinity_out_dir.Trinity.fasta.gene_trans_map Assembly/Assem_run1/Trinity.fasta.gene_trans_map
-
-
-
-# /bioinfo/trinityrnaseq-Trinity-v2.5.0/util/TrinityStats.pl Assembly/Assem_run1/Trinity.fasta >Assembly/Assem_run1/Trinity.stats
 
 ## Busco assembly completness
-# Solanace B
+############### Solanace B
 /bioinfo/BUSCO/busco/scripts/run_BUSCO.py -i Trinity.fasta -o BuscoSolaAssem2 -l /bioinfo/BUSCO/busco/v1_lineage_sets/solanaceae_odb10 -m genome -c 10
 
-# Whole Plant set 
+############# Whole Plant set 
 /bioinfo/BUSCO/busco/scripts/run_BUSCO.py -i Trinity.fasta -o BuscoEDmbryoAssem2 -l /bioinfo/BUSCO/busco/v1_lineage_sets/embryophyta_odb10  -m genome -c 10
 
-# /bioinfo/trinityrnaseq-Trinity-v2.5.0/util/TrinityStats.pl Assembly/Assem_run1/Trinity.fasta >Assembly/Assem_run1/Trinity.stats
 
-
-
-########## SortmeRNA.sh Script ###############################
+## SortmeRNA.sh Script ###############################
 #!/bin/bash
 
 #SORTMERNADIR="/bioinfo/sortmerna-2.1b/"
