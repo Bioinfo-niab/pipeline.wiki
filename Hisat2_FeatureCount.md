@@ -28,7 +28,7 @@ featureCounts -T 6 -t CDS -g transcript_id -F GTF -a Kerno_Transcriptome/Kernotr
 
 
 #####################################################################################################################
- Differential Expression analysis
+Differential Expression analysis
 There are plenty of R Bioconductor tools available for differential expression (DE) analysis (eg., edgeR, DESeq2, DEGSeq, EBSeq etc.,). Here we are going to use classic DE tool edgeR.
 Preparing files for DE
 Prepare design matrix: Prepare a plain text file with,
@@ -36,7 +36,7 @@ Prepare design matrix: Prepare a plain text file with,
 2) Next column (labels) in design matrix can be optional or just have some extra infromation.
 3) Third column (condition) containing name of sample groups. Example, 'WT_1' and 'WT_2' we are going to use as one group called 'control'. This column is very important because you are going to tell edgeR that which samples belong to which group.
 
-		
+```		
 samples	labels	condition
 WT_1	control1	control
 WT_2	control2	control
@@ -44,7 +44,7 @@ DEANR1KD_1	DEANR1KD1	DEANR1
 DEANR1KD_2	DEANR1KD2	DEANR1
 FOXA2KD_1	FOXA2KD1	FOXA2
 FOXA2KD_2	FOXA2KD2	FOXA2		
-		
+```		
 
 Prepare quantification table: From the quantification table, we will have lot of information which will not be required in next steps. We have to remove those extra columns and just create a matrix with the required information.
 
