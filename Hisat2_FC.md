@@ -27,3 +27,6 @@ samstat Mapping/*.bam >SAMstat.out 2>&1
 featureCounts -T 6 -t CDS -g transcript_id -F GTF -a Kerno_Transcriptome/Kernotranscripts.fa.transdecoder.gtf -o Kerno_featureCounts.txt Mapping/*.bam 2>&1
 
 ```
+
+
+bowtie -q -v 0 -p 30 -S -a -m 50 --sam-RG ID:Cr-Bc_C1_Uniq_for_CR_FG
