@@ -7,10 +7,11 @@ cd /kraken2-2.0.8-beta
 ```
 
 ### Database generation
+```
+#standard database
 kraken-build --standard --db $DBNAME ;Note: requires 400 GB space
 
-### Custome library e.g. fungi
-```
+# Custome library e.g. fungi
 kraken-build --download-taxonomy --db $DBNAME
 kraken2-build --download-taxonomy --db fungi
 
