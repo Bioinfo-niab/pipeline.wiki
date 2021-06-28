@@ -135,7 +135,7 @@
 #!/bin/bash
 
 #SORTMERNADIR="/bioinfo/sortmerna-2.1b/"
-SORTMERNA_DB="/bioinfo/sortmerna-2.1b/rRNA_databases/silva-bac-16s-id90.fasta,/bioinfo/sortmerna-2.1b/index/silva-bac-16s-db:/bioinfo/sortmerna-2.1b/rRNA_databases/silva-bac-23s-id98.fasta,/bioinfo/sortmerna-2.1b/index/silva-bac-23s-db:/bioinfo/sortmerna-2.1b/rRNA_databases/silva-arc-16s-id95.fasta,/bioinfo/sortmerna-2.1b/index/silva-arc-16s-db:/bioinfo/sortmerna-2.1b/rRNA_databases/silva-arc-23s-id98.fasta,/bioinfo/sortmerna-2.1b/index/silva-arc-23s-db:/bioinfo/sortmerna-2.1b/rRNA_databases/silva-euk-18s-id95.fasta,/bioinfo/sortmerna-2.1b/index/silva-euk-18s-db:/bioinfo/sortmerna-2.1b/rRNA_databases/silva-euk-28s-id98.fasta,/bioinfo/sortmerna-2.1b/index/silva-euk-28s:/bioinfo/sortmerna-2.1b/rRNA_databases/rfam-5s-database-id98.fasta,/bioinfo/sortmerna-2.1b/index/rfam-5s-db"
+SORTMERNA_DB="/bioinfo/sortmerna-2.1b/rRNA_databases/silva-bac-16s-id90.fasta,/bioinfo/sortmerna-2.1b/index/silva-bac-16s-db:/bioinfo/sortmerna-2.1b/rRNA_databases/silva-bac-23s-id98.fasta,/bioinfo/sortmerna-2.1b/index/silva-bac-23s-db:/bioinfo/sortmerna-2.1b/rRNA_databases/silva-arc-16s-id95.fasta,/bioinfo/sortmerna-2.1b/index/silva-arc-16s-db:/bioinfo/sortmerna-2.1b/rRNA_databases/silva-arc-23s-id98.fasta,/bioinfo/sortmerna-2.1b/index/silva-arc-23s-db:/bioinfo/sortmerna-2.1b/rRNA_databases/silva-euk-18s-id95.fasta,/bioinfo/sortmerna-2.1b/index/silva-euk-18s-db:/bioinfo/sortmerna-2.1b/rRNA_databases/silva-euk-28s-id98.fasta,/bioinfo/sortmerna-2.1b/index/silva-euk-28s:/bioinfo/sortmerna-2.1b/rRNA_databases/rfam-5s-database-id98.fasta,/bioinfo/sortmerna-2.1b/index/rfam-5s-db:/bioinfo/sortmerna-2.1b/rRNA_databases/GtRNAdb-all-tRNAs.fasta,/bioinfo/sortmerna-2.1b/index/GtRNAdb-all-tRNAs"
 
 	READ_FW="$1"
     	READ_RV="$2"
